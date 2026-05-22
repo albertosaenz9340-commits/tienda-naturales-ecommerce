@@ -1,0 +1,403 @@
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #3b7a57 0%, #2e5939 100%);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+/* ==== ESTILOS DE AUTENTICACIÓN ==== */
+#pantallaAuth {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+
+.contenedor-auth {
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  padding: 40px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.logo-auth {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2e5939;
+}
+
+.logo-auth h1 {
+  margin: 0 0 10px 0;
+  font-size: 28px;
+}
+
+.logo-auth p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.form-auth {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-auth h2 {
+  text-align: center;
+  color: #2e5939;
+  margin: 0 0 20px 0;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.form-auth input {
+  padding: 12px;
+  border: 2px solid #dce5dc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.form-auth input:focus {
+  outline: none;
+  border-color: #3b7a57;
+}
+
+.form-auth button {
+  background-color: #3b7a57;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.form-auth button:hover {
+  background-color: #2e5939;
+}
+
+.btn-secundario {
+  background-color: #5a9d7a !important;
+}
+
+.btn-secundario:hover {
+  background-color: #4a8a6a !important;
+}
+
+.btn-cancelar {
+  background-color: #95a5a6 !important;
+}
+
+.btn-cancelar:hover {
+  background-color: #7f8c8d !important;
+}
+
+.links-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.links-auth a {
+  color: #3b7a57;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.links-auth a:hover {
+  color: #2e5939;
+  text-decoration: underline;
+}
+
+/* ==== ESTILOS DE LA INTERFAZ PRINCIPAL ==== */
+#interfazPrincipal {
+  background-color: #f3f8f4;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #3b7a57;
+  color: white;
+  padding: 20px;
+}
+
+.header-contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-contenido h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.header-contenido p {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+}
+
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+}
+
+.usuario-info span {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.menu-usuario {
+  position: relative;
+}
+
+.btn-menu-puntos {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  line-height: 1;
+}
+
+.btn-menu-puntos:hover {
+  background-color: white;
+  color: #3b7a57;
+}
+
+.menu-desplegable {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-width: 200px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.menu-desplegable.active {
+  display: block;
+}
+
+.menu-desplegable a {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+  font-size: 15px;
+}
+
+.menu-desplegable a:hover {
+  background-color: #f8e5e5;
+  color: #e74c3c;
+}
+
+.btn-cerrar-sesion {
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-cerrar-sesion:hover {
+  background-color: white;
+  color: #3b7a57;
+}
+
+nav {
+  background-color: #2e5939;
+  text-align: center;
+  padding: 10px 0;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  display: inline-block;
+  margin: 0 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.titulo-seccion {
+  text-align: center;
+  color: #2e5939;
+  margin-top: 30px;
+}
+
+.productos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 30px;
+}
+
+.producto {
+  background-color: white;
+  border: 2px solid #dce5dc;
+  border-radius: 10px;
+  width: 220px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 15px;
+  transition: transform 0.2s ease;
+}
+
+.producto:hover {
+  transform: scale(1.05);
+}
+
+.producto img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.precio {
+  font-weight: bold;
+  color: #1a4d2e;
+}
+
+.boton-comprar {
+  background-color: #3b7a57;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.boton-comprar:hover {
+  background-color: #2e5939;
+}
+
+/* MODAL DEL CARRITO */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-contenido {
+  background-color: white;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 400px;
+  text-align: center;
+}
+
+.cerrar {
+  float: right;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.btn-finalizar {
+  background-color: #3b7a57;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-finalizar:hover {
+  background-color: #2e5939;
+}
+
+.btn-eliminar {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.btn-eliminar:hover {
+  background-color: #c0392b;
+}
+
+footer {
+  background-color: #3b7a57;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 30px;
+}
+
+/* Responsividad */
+@media (max-width: 768px) {
+  .header-contenido {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  nav li {
+    margin: 0 10px;
+  }
+
+  .contenedor-auth {
+    margin: 20px;
+    padding: 30px 20px;
+  }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Naturales</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body> 
+  <!-- PANTALLA DE AUTENTICACIÓN -->
+  <div id="pantallaAuth">
+    <div class="contenedor-auth">
+      <div class="logo-auth">
+        <h1>🌿 Tienda Naturales</h1>
+        <p>Productos medicinales 100% naturales</p>
+      </div>
+
+      <!-- FORMULARIO INICIAR SESIÓN -->
+      <div id="formLogin" class="form-auth">
+        <h2>Iniciar Sesión</h2>
+        <div class="form-grupo">
+          <input type="text" id="loginUsuario" placeholder="Usuario" required>
+          <input type="password" id="loginPassword" placeholder="Contraseña" required>
+          <button type="button" onclick="iniciarSesion()">Ingresar</button>
+        </div>
+        <div class="links-auth">
+          <a href="#" onclick="event.preventDefault(); mostrarFormulario('registro')">Crear usuario</a>
+          <a href="#" onclick="event.preventDefault(); mostrarFormulario('recuperar')">¿Olvidaste tu contraseña?</a>
+        </div>
+      </div>
+
+      <!-- FORMULARIO REGISTRO -->
+      <div id="formRegistro" class="form-auth" style="display:none;">
+        <h2>Crear Usuario</h2>
+        <div class="form-grupo">
+          <input type="text" id="regNombre" placeholder="Nombre completo" required>
+          <input type="text" id="regUsuario" placeholder="Usuario" required>
+          <input type="password" id="regPassword" placeholder="Contraseña" required>
+          <input type="text" id="regCedula" placeholder="Número de cédula" required>
+          <button type="button" onclick="registrarUsuario()">Registrarse</button>
+        </div>
+        <div class="links-auth">
+          <a href="#" onclick="event.preventDefault(); mostrarFormulario('login')">Ya tengo cuenta</a>
+        </div>
+      </div>
+
+      <!-- FORMULARIO RECUPERAR CONTRASEÑA -->
+      <div id="formRecuperar" class="form-auth" style="display:none;">
+        <h2>Recuperar Contraseña</h2>
+        <div class="form-grupo">
+          <input type="text" id="recCedula" placeholder="Número de cédula" required>
+          <button type="button" onclick="buscarCuenta()">Buscar cuenta</button>
+        </div>
+        
+        <!-- Sección que aparece después de encontrar la cuenta -->
+        <div id="seccionOpcionesPassword" style="display:none;">
+          <hr style="margin: 20px 0; border: 1px solid #dce5dc;">
+          <p id="mensajeCuentaEncontrada" style="color: #2e5939; font-weight: bold; text-align: center;"></p>
+          
+          <div class="form-grupo">
+            <button type="button" onclick="mostrarPassword()" class="btn-secundario">👁️ Ver mi contraseña</button>
+            <button type="button" onclick="mostrarCambioPassword()">🔐 Cambiar mi contraseña</button>
+          </div>
+        </div>
+        
+        <!-- Formulario de cambio de contraseña (oculto inicialmente) -->
+        <div id="seccionCambioPassword" style="display:none;">
+          <hr style="margin: 20px 0; border: 1px solid #dce5dc;">
+          <div class="form-grupo">
+            <input type="password" id="nuevaPassword" placeholder="Nueva contraseña" required>
+            <input type="password" id="confirmarPassword" placeholder="Confirmar nueva contraseña" required>
+            <button type="button" onclick="cambiarPassword()">Cambiar contraseña</button>
+            <button type="button" onclick="volverOpcionesRecuperar()" class="btn-cancelar">Cancelar</button>
+          </div>
+        </div>
+        
+        <div class="links-auth">
+          <a href="#" onclick="event.preventDefault(); resetearFormRecuperar(); mostrarFormulario('login')">Volver al inicio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERFAZ PRINCIPAL (oculta inicialmente) -->
+  <div id="interfazPrincipal" style="display:none;">
+    <header>
+      <div class="header-contenido">
+        <div>
+          <h1>Tienda Naturales</h1>
+          <p>Productos medicinales 100% naturales y saludables</p>
+        </div>
+        <div class="usuario-info">
+          <span id="nombreUsuario">👤 Usuario</span>
+          <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</button>
+          <div class="menu-usuario">
+            <button class="btn-menu-puntos" onclick="toggleMenuUsuario()">⋮</button>
+            <div id="menuDesplegable" class="menu-desplegable">
+              <a href="#" onclick="event.preventDefault(); eliminarCuenta()">🗑️ Eliminar mi cuenta</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#" id="btnInicio">Inicio</a></li>
+        <li><a href="#" id="btnProductos">Productos</a></li>
+        <li><a href="#" id="btnOfertas">Ofertas</a></li>
+        <li><a href="#" id="btnContacto">Contacto</a></li>
+        <li><a href="#" id="btnCarrito">🛒 Carrito (<span id="contadorCarrito">0</span>)</a></li>
+      </ul>
+    </nav>
+
+    <main id="contenidoPrincipal">
+      <!-- Aquí se cargan las secciones dinámicamente -->
+    </main>
+
+    <!-- MODAL DEL CARRITO -->
+    <div id="modalCarrito" class="modal">
+      <div class="modal-contenido">
+        <span id="cerrarModal" class="cerrar">&times;</span>
+        <h2>🛒 Carrito de Compras</h2>
+        <div id="itemsCarrito"></div>
+        <h3 id="totalCarrito"></h3>
+        <button class="btn-finalizar" id="finalizarCompra">Finalizar Compra</button>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2025 Tienda Naturales. Todos los derechos reservados.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
